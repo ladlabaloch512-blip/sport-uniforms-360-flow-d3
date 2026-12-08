@@ -21,7 +21,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .hphone:hover{background:var(--blue2)}
 .burger{display:none;background:none;border:0;width:48px;height:48px;padding:12px;cursor:pointer}
 .burger span{display:block;height:3px;background:#fff;margin:5px 0}
-.drawer{display:none;background:var(--panel);padding:8px 20px 16px;border-bottom:2px solid var(--blue)}
+.drawer{background:var(--panel);border-bottom:0 solid var(--blue);padding:0 20px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .34s ease,padding .34s ease,border-bottom-width .34s ease,visibility 0s linear .34s}
+.drawer.open{max-height:720px;visibility:visible;padding:8px 20px 16px;border-bottom-width:2px;transition:max-height .34s ease,padding .34s ease,border-bottom-width .34s ease}
 .drawer nav{display:flex;flex-direction:column}
 .drawer a{color:#fff;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;text-transform:uppercase;padding:13px 4px;border-bottom:1px solid var(--line);min-height:44px}
 .drawer-wa{display:block;margin-top:12px;background:var(--blue);text-align:center;border-radius:6px;padding:14px 4px!important;border:0!important}
@@ -41,14 +42,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .tile{background:var(--panel);border:2px solid var(--blue);border-radius:8px;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 8px 20px;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:19px;text-align:center;transition:transform .3s ease}
 .tile:hover{transform:translateY(-5px)}
-.tile-ic{width:74px;height:74px;color:#fff}
-.tile:nth-child(even) .tile-ic{color:var(--blue)}
+.tile-ic{width:88px;height:88px;object-fit:contain}
 .catalogue{padding:30px 0 64px}
 .cat-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;text-align:center;font-size:clamp(34px,5vw,58px);color:#fff}
 .cat-sub{text-align:center;color:#8fa5bd;font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:19px;margin:6px 0 36px}
 .catrows{border-top:3px double var(--blue)}
 .catrow{display:grid;grid-template-columns:1.15fr .95fr .9fr;gap:22px;align-items:center;padding:18px 6px;border-bottom:3px double var(--blue);text-decoration:none;color:#fff;transition:transform .3s ease}
-.catrow:hover{transform:translateX(8px)}
+@media (hover:hover) and (pointer:fine){.catrow:hover{transform:translateX(8px)}}
 .cr-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(30px,4.2vw,54px);line-height:1}
 .cr-num{color:#fff}
 .cr-name .bl{color:var(--blue)}
@@ -97,11 +97,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .faq{margin-top:44px}
 .faq-h{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:30px;color:#fff;margin-bottom:12px}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;font-weight:700;font-size:17.5px;padding:14px 0;list-style:none;color:#fff;min-height:44px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17.5px;padding:14px 36px 14px 0;list-style:none;color:#fff;min-height:44px;position:relative}
+.faq summary::after{content:"+";position:absolute;right:2px;top:12px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;line-height:1;color:var(--blue)}
+.faq details[open ] summary::after{content:"−"}
 .faq summary::-webkit-details-marker{display:none}
 .faq .faq-body p{color:var(--grey);padding:0 0 14px}
 .quote-h{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(32px,4.2vw,48px);color:#fff;margin-bottom:20px}
 .quoteform{border:2.5px solid var(--blue);padding:26px;background:#060a10}
+.fnote{font-size:14.5px;color:#9db4cc;margin:0 0 12px}
 .quoteform input,.quoteform select,.quoteform textarea{width:100%;background:transparent;border:1.5px solid #5a6b80;border-radius:5px;padding:14px;font:inherit;font-size:15.5px;margin-bottom:14px;color:#fff;min-height:48px}
 .quoteform input::placeholder,.quoteform textarea::placeholder{color:#8fa5bd;letter-spacing:.05em}
 .quoteform select{color:#c6d3e2}
@@ -132,7 +135,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .tiles{grid-template-columns:repeat(3,1fr)}
  .dnav{display:none}
  .burger{display:block;margin-left:auto}
- .drawer.open{display:block}
  .hero-in{grid-template-columns:1fr;padding-top:30px}
  .hero-img img{height:290px}
  .hero-txt{padding:10px 0 30px}
@@ -152,6 +154,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .sportrow{grid-template-columns:110px 1fr}
  .sportrow img{width:110px;height:92px}
  .sr-link{grid-column:2}
- .hphone{display:none}
- .brand img{width:62px;height:60px}
+ .hphone{padding:7px 10px}
+ .hphone span{font-size:11px}
+ .hphone strong{font-size:13.5px}
+ .hwrap{gap:12px}
+ .brand img{width:54px;height:52px}
+ .sizetable{min-width:0}
+ .sizetable th,.sizetable td{padding:9px 8px}
 }
