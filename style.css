@@ -162,3 +162,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .sizetable{min-width:0}
  .sizetable th,.sizetable td{padding:9px 8px}
 }
+
+/* Multi-page structure (Part A conversion): the sports overview rows open
+   their page, so their single-page top offset is removed. */
+.mp-rows{margin-top:0}
