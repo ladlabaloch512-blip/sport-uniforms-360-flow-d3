@@ -21,7 +21,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .hphone:hover{background:var(--blue2)}
 .burger{display:none;background:none;border:0;width:48px;height:48px;padding:12px;cursor:pointer}
 .burger span{display:block;height:3px;background:#fff;margin:5px 0}
-.drawer{background:var(--panel);border-bottom:0 solid var(--blue);padding:0 20px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .34s ease,padding .34s ease,border-bottom-width .34s ease,visibility 0s linear .34s}
+.drawer{position:absolute;left:0;right:0;top:100%;background:var(--panel);border-bottom:0 solid var(--blue);padding:0 20px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .34s ease,padding .34s ease,border-bottom-width .34s ease,visibility 0s linear .34s}
 .drawer.open{max-height:720px;visibility:visible;padding:8px 20px 16px;border-bottom-width:2px;transition:max-height .34s ease,padding .34s ease,border-bottom-width .34s ease}
 .drawer nav{display:flex;flex-direction:column}
 .drawer a{color:#fff;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;text-transform:uppercase;padding:13px 4px;border-bottom:1px solid var(--line);min-height:44px}
@@ -166,3 +166,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 /* Multi-page structure (Part A conversion): the sports overview rows open
    their page, so their single-page top offset is removed. */
 .mp-rows{margin-top:0}
+
+/* Part B mobile fix round (Chat 4 audit): 44px tap heights on phone widths
+   (footer nav links) - tap area only. */
+@media(max-width:1020px){
+ .fnav a{display:inline-flex;align-items:center;min-height:44px}
+}
