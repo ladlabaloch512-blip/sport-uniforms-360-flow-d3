@@ -10,7 +10,7 @@ img{max-width:100%;display:block}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .header{background:var(--black);border-bottom:2px solid var(--blue);position:sticky;top:0;z-index:60}
 .hwrap{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:24px;min-height:88px}
-.brand img{width:78px;height:75px;object-fit:cover;border-radius:50%}
+.brand img{width:104px;height:100px;object-fit:cover;border-radius:50%}
 .dnav{display:flex;gap:20px;flex:1;flex-wrap:wrap}
 .dnav a{color:#fff;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18.5px;letter-spacing:.05em;text-transform:uppercase;padding:10px 2px}
 .dnav a.act{color:var(--blue)}
@@ -26,9 +26,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .drawer a{color:#fff;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;text-transform:uppercase;padding:13px 4px;border-bottom:1px solid var(--line);min-height:44px}
 .drawer-wa{display:block;margin-top:12px;background:var(--blue);text-align:center;border-radius:6px;padding:14px 4px!important;border:0!important}
 .hero{border-bottom:2px solid var(--blue);overflow:hidden}
-.hero-in{max-width:1280px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:center}
+.hero-in{max-width:1280px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
 .hero-txt{padding:52px 0}
-.hero-txt h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(40px,5.2vw,68px);line-height:1.02;color:#fff;animation:d3In .7s ease both}
+.hero-txt h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(36px,4.3vw,60px);line-height:1.02;color:#fff;animation:d3In .7s ease both}
 @keyframes d3In{from{transform:translateX(-28px)}to{transform:translateX(0)}}
 .hero-btns{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
 .btn-solid{background:var(--blue);color:#fff;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:19px;padding:14px 28px;border-radius:5px;min-height:50px;display:inline-flex;align-items:center;gap:9px}
