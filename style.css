@@ -172,3 +172,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:1020px){
  .fnav a{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* Home extension (Snow's order): link-through rows under the pictured
+   hero and sports strip. */
+.hm-more{text-align:center;margin-top:36px}
+.hm-more.left{text-align:left;margin-top:18px}
+.hm-gap{margin-left:12px}
+@media(max-width:640px){
+ .hm-gap{margin-left:0;margin-top:12px}
+}
